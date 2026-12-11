@@ -102,7 +102,7 @@ Start this in week 1, because it is the slowest part (PRD 9.3).
 
 ### Tech decisions
 - [x] Mobile stack: **React Native + Expo** (this repo).
-- [ ] Backend: NestJS + PostgreSQL + Redis (PRD 9.1). Create the repo.
+- [x] Backend: NestJS + PostgreSQL + Redis (PRD 9.1). Repo created at `naura/backend` (11 Dec 2026): Prisma 7 schema (switched from Drizzle the same day), double-entry ledger with holds, append-only and balance guards in the database, 13 tests. Redis/BullMQ comes in Phase 3.
 - [ ] Hosting that keeps ledger, transaction and KYC data **in Nigeria** (PRD section 5, data localisation from 1 January 2027).
 - [ ] Threat model, one page: what can go wrong with money, accounts and data.
 
@@ -170,12 +170,13 @@ Start this in week 1, because it is the slowest part (PRD 9.3).
 
 **Goal:** a test user signs up and gets an account number from the partner **sandbox**.
 
-- [ ] Auth: OTP, device binding, sessions, PIN hashing and attempt limits (PRD 6.3).
+- [x] Auth: OTP, device binding, sessions and attempt limits (PRD 6.3), 11 Dec 2026. Real SMS provider and the server-side transaction PIN come with Phase 3. App changes for the live API: `backend/docs/mobile-contract.md`.
 - [ ] KYC integration with the sandbox: BVN or NIN, liveness, tiers.
 - [ ] Account creation against the BaaS sandbox.
 - [ ] **Double-entry ledger** in kobo: append-only, with holds (PRD 6.4).
 - [ ] OpenAPI contract, with a typed client generated for the app.
 - [ ] Swap `src/api/mock.ts` for the real API behind `src/api/endpoints.ts`. Screens don't change.
+  - Sign-up, sign-in, Face ID and sign-out are live (12 Dec 2026): `EXPO_PUBLIC_API_MODE=auth`. The rest follows as each backend part lands.
 - [ ] Admin console skeleton: login, roles, audit log.
 - [ ] CI/CD (GitHub Actions) and a staging environment.
 - [ ] **EAS development build** for the team. Expo Go can't run the native modules we'll need.
