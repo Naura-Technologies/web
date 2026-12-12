@@ -43,8 +43,8 @@ export default function About() {
           <span className="eyebrow">What we stand for</span>
           <h2>Our principles.</h2>
           <div className="grid-3" style={{ marginTop: 32 }}>
-            {VALUES.map((v) => (
-              <article className="card" key={v.title}>
+            {VALUES.map((v, i) => (
+              <article className={`card${i === 0 ? ' card-dark' : i === 2 ? ' card-lime' : ''}`} key={v.title}>
                 <h3>{v.title}</h3>
                 <p className="muted">{v.body}</p>
               </article>

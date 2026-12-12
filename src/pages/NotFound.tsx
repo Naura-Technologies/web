@@ -8,10 +8,12 @@ export default function NotFound() {
     <section className="page-hero">
       <div className="container">
         <span className="eyebrow">404</span>
-        <h1>We couldn't find that page.</h1>
-        <p className="lead">It may have moved, or the link may be wrong.</p>
+        <h1>
+          This page don <span className="hl">japa.</span> ✈️
+        </h1>
+        <p className="lead">It probably found a better opportunity abroad. The link may be wrong, or the page has moved.</p>
         <Link className="btn btn-primary" to="/">
-          Back to home
+          Take me home
         </Link>
       </div>
     </section>

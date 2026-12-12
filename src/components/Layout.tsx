@@ -1,12 +1,14 @@
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 
 import { siApple, siGoogleplay } from 'simple-icons';
 
-import { Icon } from './Icons';
+import { SapaEgg } from './SapaEgg';
+import { useMotion, useScrolled } from '../lib/useMotion';
 import { SITE, bankLine } from '../site';
 
 const NAV = [
+  { to: '/', label: 'Home', end: true },
   { to: '/services', label: 'Services' },
   { to: '/security', label: 'Security' },
   { to: '/about', label: 'About' },
@@ -27,27 +29,52 @@ function Brand({ size = 36, onClick }: { size?: number; onClick?: () => void }) 
 function Header() {
   const [open, setOpen] = useState(false);
   const close = () => setOpen(false);
+  const navRef = useRef<HTMLElement>(null);
+
+  // Close the mobile menu on Escape or a tap outside it (links close it themselves).
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false);
+    const onClick = (e: MouseEvent) => {
+      if (navRef.current && !navRef.current.contains(e.target as Node)) setOpen(false);
+    };
+    window.addEventListener('keydown', onKey);
+    document.addEventListener('click', onClick);
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      document.removeEventListener('click', onClick);
+    };
+  }, [open]);
 
   return (
-    <header className="site-header">
-      <nav className="container nav" aria-label="Main">
+    <header className={`site-header${open ? ' menu-open' : ''}`}>
+      <nav className="container nav" aria-label="Main" ref={navRef}>
         <Brand onClick={close} />
         <button
-          className="nav-toggle"
+          className={`nav-toggle${open ? ' is-open' : ''}`}
           aria-expanded={open}
           aria-controls="nav-links"
           aria-label={open ? 'Close menu' : 'Open menu'}
           onClick={() => setOpen((o) => !o)}>
-          {open ? <Icon.Close /> : <Icon.Menu />}
+          <span className="burger" aria-hidden="true">
+            <i />
+            <i />
+            <i />
+          </span>
         </button>
         <ul className={`nav-links${open ? ' open' : ''}`} id="nav-links">
-          {NAV.map((n) => (
-            <li key={n.to}>
-              <NavLink to={n.to} onClick={close}>
+          {NAV.map((n, i) => (
+            <li key={n.to} style={{ '--i': i } as CSSProperties}>
+              <NavLink to={n.to} end={n.end} onClick={close}>
                 {n.label}
               </NavLink>
             </li>
           ))}
+          <li className="nav-links-cta" style={{ '--i': NAV.length } as CSSProperties}>
+            <Link className="btn btn-primary" to="/#download" onClick={close}>
+              Get the app
+            </Link>
+          </li>
         </ul>
         <Link className="btn btn-primary nav-cta" to="/#download">
           Get the app
@@ -115,6 +142,9 @@ function ScrollManager() {
 }
 
 export function Layout() {
+  const { pathname } = useLocation();
+  useMotion(pathname);
+  useScrolled();
   return (
     <>
       <a className="skip" href="#main">
@@ -126,6 +156,7 @@ export function Layout() {
         <Outlet />
       </main>
       <Footer />
+      <SapaEgg />
     </>
   );
 }
@@ -170,11 +201,14 @@ export function StoreButtons({ soonTag = true }: { soonTag?: boolean }) {
 
 export function PageHero({ eyebrow, title, lead }: { eyebrow: string; title: string; lead?: ReactNode }) {
   return (
-    <section className="page-hero">
+    <section className="page-hero page-hero2">
+      <div className="hero2-glow" aria-hidden="true" />
       <div className="container">
-        <span className="eyebrow">{eyebrow}</span>
-        <h1>{title}</h1>
-        {lead ? <p className="lead">{lead}</p> : null}
+        <span className="hero-badge reveal">
+          <i /> {eyebrow}
+        </span>
+        <h1 className="reveal reveal-2">{title}</h1>
+        {lead ? <p className="lead reveal reveal-3">{lead}</p> : null}
       </div>
     </section>
   );

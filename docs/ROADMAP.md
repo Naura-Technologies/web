@@ -172,7 +172,9 @@ Start this in week 1, because it is the slowest part (PRD 9.3).
 
 - [x] Auth: OTP, device binding, sessions and attempt limits (PRD 6.3), 11 Dec 2026. Real SMS provider and the server-side transaction PIN come with Phase 3. App changes for the live API: `backend/docs/mobile-contract.md`.
 - [ ] KYC integration with the sandbox: BVN or NIN, liveness, tiers.
+  - Built on a fake provider (12 Dec 2026): `/v1/kyc/*`, tiers 0-2, review, duplicate-ID check, attempt limits; the full BVN/NIN is never stored. Swap in Smile ID or Dojah when the sandbox keys arrive.
 - [ ] Account creation against the BaaS sandbox.
+  - Built on a fake partner (12 Dec 2026): tier 1 opens the account and its ledger wallet in one transaction; `/v1/account`. Swap in Anchor when the sandbox keys arrive.
 - [ ] **Double-entry ledger** in kobo: append-only, with holds (PRD 6.4).
 - [ ] OpenAPI contract, with a typed client generated for the app.
 - [ ] Swap `src/api/mock.ts` for the real API behind `src/api/endpoints.ts`. Screens don't change.

@@ -50,8 +50,8 @@ export default function Security() {
 
       <section className="band-white">
         <div className="container grid-3">
-          {PILLARS.map((p) => (
-            <article className="card" key={p.title}>
+          {PILLARS.map((p, i) => (
+            <article className={`card${i === 0 ? ' card-dark' : i === 4 ? ' card-lime' : ''}`} key={p.title}>
               <div className="icon">{p.icon}</div>
               <h3>{p.title}</h3>
               <p className="muted">{p.body}</p>
@@ -81,8 +81,9 @@ export default function Security() {
         </div>
       </section>
 
-      <section>
+      <section className="band-cream">
         <div className="container" style={{ maxWidth: 860 }}>
+          <span className="eyebrow">Responsible disclosure</span>
           <h2>Report a security issue</h2>
           <p className="lead">
             Found a vulnerability in Naura? Please tell us privately at{' '}

@@ -61,7 +61,7 @@ export default function Services() {
       />
 
       {SERVICES.map((s, i) => (
-        <section key={s.id} id={s.id} className={i % 2 === 0 ? 'band-white' : undefined}>
+        <section key={s.id} id={s.id} className={i % 2 === 0 ? 'band-white' : 'band-cream'}>
           <div className="container split">
             <div style={{ order: i % 2 === 0 ? 0 : 1 }}>
               <div className="icon teal">{s.icon}</div>
@@ -87,7 +87,7 @@ export default function Services() {
             approvals are in place.
           </p>
           <div className="grid-2" style={{ marginTop: 32 }}>
-            <article className="card">
+            <article className="card card-dark">
               <h3>Stablecoin funding</h3>
               <p className="muted">
                 Turn USDT or USDC into naira in your Naura account, through a licensed partner. Naura never holds or
@@ -111,7 +111,7 @@ export default function Services() {
             <div>
               <h2>Want to work with us?</h2>
               <p>
-                We're talking to banks, billers and payment partners. <Link to="/contact#partners" style={{ color: '#D2DE32' }}>Get in touch</Link>.
+                We're talking to banks, billers and payment partners. <Link to="/contact#partners">Get in touch</Link>.
               </p>
             </div>
             <StoreButtons soonTag={false} />

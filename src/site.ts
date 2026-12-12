@@ -24,6 +24,12 @@ export const SITE = {
   },
   city: 'Lagos, Nigeria',
   legalUpdated: '10 December 2026',
+  /**
+   * Photo for the download section: a hand holding a phone, on a transparent background (PNG/WebP,
+   * about 900x1100). Put it in public/img and set the path, e.g. '/img/hand-phone.png'. While null,
+   * the section shows the phone drawn in code.
+   */
+  handPhoto: null as string | null,
 } as const;
 
 export const bankLine = SITE.partnerBank

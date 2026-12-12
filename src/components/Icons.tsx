@@ -18,6 +18,41 @@ function Svg({ children }: { children: ReactNode }) {
 }
 
 export const Icon = {
+  Check: () => (
+    <Svg>
+      <path d="M20 6 9 17l-5-5" />
+    </Svg>
+  ),
+  Copy: () => (
+    <Svg>
+      <rect x="9" y="9" width="12" height="12" rx="2" />
+      <path d="M5 15V5a2 2 0 0 1 2-2h10" />
+    </Svg>
+  ),
+  Plus: () => (
+    <Svg>
+      <path d="M12 5v14M5 12h14" />
+    </Svg>
+  ),
+  Arrow: () => (
+    <Svg>
+      <path d="M5 12h14M13 6l6 6-6 6" />
+    </Svg>
+  ),
+  Grid: () => (
+    <Svg>
+      <rect x="3" y="3" width="7" height="7" rx="2" />
+      <rect x="14" y="3" width="7" height="7" rx="2" />
+      <rect x="3" y="14" width="7" height="7" rx="2" />
+      <rect x="14" y="14" width="7" height="7" rx="2" />
+    </Svg>
+  ),
+  Alert: () => (
+    <Svg>
+      <path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z" />
+      <path d="M12 9v4M12 17h.01" />
+    </Svg>
+  ),
   Account: () => (
     <Svg>
       <rect x="2" y="5" width="20" height="14" rx="3" />

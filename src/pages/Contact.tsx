@@ -5,10 +5,24 @@ import { PageHero } from '../components/Layout';
 import { usePageTitle } from '../lib/usePageTitle';
 import { SITE } from '../site';
 
-function Channel({ id, icon, title, body, email }: { id?: string; icon: ReactNode; title: string; body: string; email: string }) {
+function Channel({
+  id,
+  icon,
+  title,
+  body,
+  email,
+  featured = false,
+}: {
+  id?: string;
+  icon: ReactNode;
+  title: string;
+  body: string;
+  email: string;
+  featured?: boolean;
+}) {
   return (
     <li id={id}>
-      <div className="card">
+      <div className={`card${featured ? ' card-dark' : ''}`}>
         <div className="icon">{icon}</div>
         <div>
           <h3>{title}</h3>
@@ -34,6 +48,7 @@ export default function Contact() {
           <ul className="contact-list">
             <Channel
               id="partners"
+              featured
               icon={<Icon.Handshake />}
               title="Partnerships and sales"
               body="Banks, billers, payment providers and other partners: tell us about your product and we'll get back to you within two working days."
