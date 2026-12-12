@@ -97,8 +97,8 @@ export const EVENTS: VibeEvent[] = [
 /** The hero's "Money in" bubble: tap it and it talks back. */
 export const HERO_CHIP: { small: string; big: string }[] = [
   { small: 'Money in', big: '+₦25,000.00' },
-  { small: 'Alert don land! 🎉', big: '+₦25,000.00' },
-  { small: 'Na who send you? 👀', big: 'Tunde · ₦25,000' },
-  { small: 'Your phone suddenly has confidence', big: '+₦25,000.00 😎' },
-  { small: 'Sapa has left the chat', big: '+₦25,000.00 🚪' },
+  { small: 'Alert don land!', big: '+₦25,000.00' },
+  { small: 'Na who send you?', big: 'Tunde · ₦25,000' },
+  { small: 'Your phone suddenly has confidence', big: '+₦25,000.00' },
+  { small: 'Sapa has left the chat', big: '+₦25,000.00' },
 ];

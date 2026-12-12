@@ -87,7 +87,7 @@ export function VibeDemo() {
             className="btn btn-lime vibe-again"
             onClick={() => show({ index: index + 1 })}
             disabled={pool.length < 2}>
-            {pool.length < 2 ? 'Plain is plain 🙂' : 'Another one 🎲'}
+            {pool.length < 2 ? 'Plain has one way to say it' : 'Show another'}
           </button>
         </div>
       </div>

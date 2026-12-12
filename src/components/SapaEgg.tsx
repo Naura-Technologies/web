@@ -14,7 +14,7 @@ export function SapaEgg() {
 
   useEffect(() => {
     console.log(
-      `%cnaura%c\nPeeping the code? Respect. 👀\nWe're building money with aura in Lagos. Say hi: ${SITE.emails.hello}`,
+      `%cnaura%c\nPeeping the code? Respect.\nWe're building money with aura in Lagos. Say hi: ${SITE.emails.hello}`,
       'font: 800 28px Sora, sans-serif; color: #016a70;',
       'font: 14px sans-serif; color: #54665b;',
     );
@@ -43,9 +43,6 @@ export function SapaEgg() {
   if (!visible) return null;
   return (
     <div className="egg-toast" role="status" aria-live="polite">
-      <span className="egg-icon" aria-hidden="true">
-        🚫
-      </span>
       <div>
         <b>Sapa has been blocked.</b>
         <p>He can no longer see your balance. You're welcome.</p>

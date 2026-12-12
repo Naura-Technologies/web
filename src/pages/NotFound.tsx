@@ -9,7 +9,7 @@ export default function NotFound() {
       <div className="container">
         <span className="eyebrow">404</span>
         <h1>
-          This page don <span className="hl">japa.</span> ✈️
+          This page don <span className="hl">japa.</span>
         </h1>
         <p className="lead">It probably found a better opportunity abroad. The link may be wrong, or the page has moved.</p>
         <Link className="btn btn-primary" to="/">

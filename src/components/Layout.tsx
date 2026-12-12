@@ -202,11 +202,8 @@ export function StoreButtons({ soonTag = true }: { soonTag?: boolean }) {
 export function PageHero({ eyebrow, title, lead }: { eyebrow: string; title: string; lead?: ReactNode }) {
   return (
     <section className="page-hero page-hero2">
-      <div className="hero2-glow" aria-hidden="true" />
       <div className="container">
-        <span className="hero-badge reveal">
-          <i /> {eyebrow}
-        </span>
+        <span className="eyebrow reveal">{eyebrow}</span>
         <h1 className="reveal reveal-2">{title}</h1>
         {lead ? <p className="lead reveal reveal-3">{lead}</p> : null}
       </div>

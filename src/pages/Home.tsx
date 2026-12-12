@@ -151,12 +151,9 @@ export default function Home() {
     <>
       {/* ---------- Hero: the product, not a stock photo ---------- */}
       <section className="hero2">
-        <div className="hero2-glow" aria-hidden="true" />
         <div className="container hero2-grid">
           <div className="hero2-copy">
-            <span className="hero-badge reveal">
-              <i /> Launching soon in Lagos
-            </span>
+            <span className="eyebrow reveal">Launching soon in Lagos</span>
             <h1 className="reveal reveal-2">
               Money with <span className="hl">aura.</span>
             </h1>
@@ -406,7 +403,6 @@ export default function Home() {
 
       {/* ---------- Download: the phone in hand, next to the store buttons ---------- */}
       <section className="download" aria-labelledby="download-title">
-        <div className="download-rings" aria-hidden="true" />
         <div className="container download-grid">
           <div className="download-visual" aria-hidden={!SITE.handPhoto}>
             <div className="download-blob" />
